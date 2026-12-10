@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Tools Downloader — by Raziq</title>
+<style>
+:root{color-scheme:dark;--bg:#08080a;--fg:#f5f5f7;--muted:#8e8e93;--line:rgba(255,255,255,.09);--glass:rgba(255,255,255,.045);--field:rgba(0,0,0,.35);--edge:rgba(255,255,255,.32);--edge2:rgba(255,255,255,.04);--light:rgba(255,255,255,.13);--shadow:0 30px 70px -20px rgba(0,0,0,.7)}
+[data-theme=light]{color-scheme:light;--bg:#eeeef0;--fg:#111113;--muted:#66666c;--line:rgba(0,0,0,.08);--glass:rgba(255,255,255,.55);--field:rgba(255,255,255,.7);--edge:#fff;--edge2:rgba(255,255,255,.3);--light:rgba(0,0,0,.1);--shadow:0 30px 60px -30px rgba(0,0,0,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;color:var(--fg);min-height:100vh;padding:20px;line-height:1.5;-webkit-font-smoothing:antialiased;isolation:isolate}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;filter:blur(60px);background:radial-gradient(38% 22% at 72% 24%,var(--light),transparent 70%),radial-gradient(30% 32% at 20% 62%,var(--light),transparent 70%),linear-gradient(118deg,transparent 42%,var(--light) 50%,transparent 58%)}
+.wrap{max-width:660px;margin:0 auto}
+.glass{position:relative;border-radius:22px;background:var(--glass);backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%);box-shadow:var(--shadow)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(160deg,var(--edge),var(--edge2) 35%,var(--edge2) 70%,var(--line));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 10px 10px 20px;border-radius:99px}
+.brand{font-weight:600;letter-spacing:-.01em;font-size:15px}.brand small{font-weight:400;color:var(--muted);margin-left:6px;font-size:13px;white-space:nowrap}
+.actions{display:flex;gap:6px;align-items:center}
+button,a.btn{font-family:inherit;font-size:14px;font-weight:500;line-height:1.2;cursor:pointer;color:var(--fg);background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:11px 16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,opacity .2s}
+button:hover,a.btn:hover{background:var(--line)}button:disabled{opacity:.45;cursor:wait}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+nav button,nav a.btn{border-radius:99px;height:36px;padding:0 14px}#theme{width:36px;padding:0}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button.solid,a.btn.solid{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:600}
+button.solid:hover,a.btn.solid:hover{background:var(--fg);opacity:.86}
+header{text-align:center;padding:72px 4px 32px}
+h1{font-size:clamp(30px,6.5vw,44px);font-weight:600;line-height:1.15;letter-spacing:-.035em}
+header p{color:var(--muted);margin-top:10px;font-size:16px}
+.card{padding:22px;margin-bottom:14px}
+.search{padding:10px}
+.inputrow{display:flex;gap:6px;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:15px;padding:5px}
+.inputrow:focus-within{border-color:var(--muted)}
+input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--fg);background:none;border:0;outline:none;padding:10px 12px}
+input::placeholder{color:var(--muted)}
+#paste{background:none;border-color:transparent;color:var(--muted)}
+#msg{text-align:center;color:var(--muted);font-size:14px;padding:12px 8px 4px}
+#msg:empty{display:none}
+#msg.err{color:var(--fg);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;margin:4px 0 36px;font-size:13px;color:var(--muted)}
+.chips span{transition:color .2s}.chips span.on{color:var(--fg);font-weight:600}
+.media{display:flex;gap:18px;flex-wrap:wrap}
+.media img{width:210px;max-width:100%;border-radius:12px;object-fit:cover;max-height:240px;align-self:flex-start}
+.meta{flex:1;min-width:220px}.meta h2{font-size:17px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.meta p{color:var(--muted);font-size:13px;margin-top:4px}
+.formats{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:16px}
+.bar{height:3px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:20px}
+.bar i{display:block;height:100%;width:0;background:var(--fg);transition:width .4s}
+.bar.wait i{width:35%!important;animation:slide 1.2s ease-in-out infinite}
+@keyframes slide{0%{margin-left:-35%}100%{margin-left:100%}}
+a.btn#save{display:flex;margin-top:16px}
+h3{font-size:13px;font-weight:500;color:var(--muted);margin-bottom:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#clear{background:none;border:0;color:var(--muted);padding:4px;font-size:13px;margin-bottom:8px}
+.hist{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.hist span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px}
+.hist button{padding:8px 12px;font-size:13px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s;font-size:14px;padding:22px}
+.steps li{counter-increment:s}.steps li::before{content:"0" counter(s);display:block;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.help{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.help b{display:block;font-weight:600;font-size:15px}.help p{color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0 12px}
+@media(max-width:520px){body{padding:14px}header{padding:48px 0 24px}.steps{grid-template-columns:1fr}.brand small{display:block;margin:0}.lbl{display:none}.help a{width:100%}#go{padding:11px 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="glass">
+    <div class="brand">All Tools Downloader<small>by Raziq</small></div>
+    <div class="actions">
+      <a class="btn wa" target="_blank" rel="noopener" aria-label="Lapor bug"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg><span class="lbl">Lapor bug</span></a>
+      <button id="theme" aria-label="Ganti tema"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" style="fill:currentColor"/></svg></button>
+    </div>
+  </nav>
+  <header>
+    <h1>Unduh video dan audio</h1>
+    <p>Tempel link, pilih format, simpan.</p>
+  </header>
+  <section class="glass card search">
+    <form class="inputrow" id="form">
+      <input id="url" placeholder="Tempel link di sini" autocomplete="off" aria-label="Link video">
+      <button type="button" id="paste">Tempel</button>
+      <button class="solid" id="go">Cari</button>
+    </form>
+    <p id="msg" role="status"></p>
+  </section>
+  <div class="chips" id="chips">
+    <span data-h="youtu">YouTube</span><span data-h="tiktok">TikTok</span><span data-h="instagram">Instagram</span>
+    <span data-h="facebook,fb.watch">Facebook</span><span data-h="twitter.com,//x.com,.x.com">X</span>
+    <span data-h="pinterest,pin.it">Pinterest</span><span data-h="soundcloud">SoundCloud</span>
+    <span data-h="vimeo">Vimeo</span><span data-h="reddit">Reddit</span><span data-h="dailymotion,dai.ly">Dailymotion</span>
+  </div>
+  <section class="glass card" id="result" hidden>
+    <div class="media">
+      <img id="thumb" alt="Thumbnail" referrerpolicy="no-referrer">
+      <div class="meta"><h2 id="title"></h2><p id="info"></p><div class="formats" id="formats"></div></div>
+    </div>
+    <div class="bar" id="bar" hidden><i></i></div>
+    <a class="btn solid" id="save" hidden>Simpan file</a>
+  </section>
+  <section class="glass card" id="histbox" hidden>
+    <div class="row"><h3>Riwayat</h3><button id="clear">Hapus semua</button></div><div id="hist"></div>
+  </section>
+  <ol class="glass card steps">
+    <li>Salin link dari aplikasinya.</li><li>Tempel, lalu tekan Cari.</li><li>Pilih kualitas atau MP3.</li>
+  </ol>
+  <section class="glass card help">
+    <div><b>Hubungi Admin jika ada bug</b><p>WhatsApp 081291027700</p></div>
+    <a class="btn wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Chat Admin</a>
+  </section>
+  <footer>© <span id="year"></span> Raziq. Unduh hanya konten milikmu atau yang diizinkan pemiliknya.</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
+};
+let current = null, busy = false, lastError = "";
+
+function waLinks() {
+  const text = "Halo Admin Raziq, saya menemukan bug di All Tools Downloader." +
+    "\nLink: " + ($("url").value || "-") + "\nPesan error: " + (lastError || "-");
+  document.querySelectorAll(".wa").forEach(a => a.href = "https://wa.me/6281291027700?text=" + encodeURIComponent(text));
+}
+function say(text, err) { $("msg").textContent = text; $("msg").className = err ? "err" : ""; lastError = err ? text : ""; waLinks() }
+function detect() {
+  const v = $("url").value.toLowerCase();
+  document.querySelectorAll("#chips span").forEach(s => s.classList.toggle("on", s.dataset.h.split(",").some(h => v.includes(h))));
+  waLinks();
+}
+async function api(path, body) {
+  let res, data;
+  try {
+    res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+    data = await res.json();
+  } catch { throw new Error("Tidak bisa terhubung ke server.") }
+  if (!res.ok) throw new Error(data.error || "Terjadi kesalahan.");
+  return data;
+}
+function lock(on) { busy = on; document.querySelectorAll("#go,#formats button").forEach(b => b.disabled = on) }
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  if (busy) return;
+  const url = $("url").value.trim();
+  if (!url) return say("Tempel link dulu ya.", true);
+  lock(true); $("result").hidden = true; say("Mencari video…");
+  try { show(await api("/api/info", { url })); say("Pilih format di bawah.") }
+  catch (err) { say(err.message, true) }
+  lock(false);
+};
+function show(d) {
+  current = d;
+  $("result").hidden = false; $("save").hidden = true; $("bar").hidden = true;
+  $("thumb").hidden = !d.thumbnail; if (d.thumbnail) $("thumb").src = d.thumbnail;
+  $("title").textContent = d.title;
+  const s = Math.round(d.duration || 0);
+  const dur = s ? Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") : "";
+  $("info").textContent = [d.platform, d.uploader, dur].filter(Boolean).join(" • ");
+  $("formats").replaceChildren(...d.options.map(q => {
+    const b = document.createElement("button");
+    b.textContent = q === "mp3" ? "MP3" : q === "best" ? "Terbaik" : q + "p";
+    if (q === "best") b.className = "solid";
+    b.onclick = () => grab(q);
+    return b;
+  }));
+}
+async function grab(quality) {
+  if (busy) return;
+  lock(true);
+  const bar = $("bar"); bar.hidden = false; $("save").hidden = true; bar.firstElementChild.style.width = "0";
+  try {
+    const { id } = await api("/api/download", { url: current.url, quality });
+    for (;;) {
+      const j = await api("/api/status/" + id);
+      if (j.status === "error") throw new Error(j.error);
+      bar.classList.toggle("wait", j.status === "processing" || (j.status === "downloading" && !j.progress));
+      bar.firstElementChild.style.width = j.progress + "%";
+      if (j.status === "done") break;
+      say(j.status === "processing" ? "Memproses file…" : "Mengunduh… " + (j.progress ? j.progress + "%" : ""));
+      await new Promise(r => setTimeout(r, 1000));
+    }
+    $("save").href = "/api/file/" + id; $("save").hidden = false; $("save").click();
+    say("Selesai! Kalau belum tersimpan, tekan Simpan file.");
+    const list = store.get("hist", []).filter(h => h.url !== current.url);
+    store.set("hist", [{ url: current.url, title: current.title }, ...list].slice(0, 8));
+    history_();
+  } catch (err) { bar.hidden = true; say(err.message, true) }
+  lock(false);
+}
+function history_() {
+  const list = store.get("hist", []);
+  $("histbox").hidden = !list.length;
+  $("hist").replaceChildren(...list.map(h => {
+    const row = document.createElement("div"); row.className = "hist";
+    const t = document.createElement("span"); t.textContent = h.title;
+    const b = document.createElement("button"); b.textContent = "Ulangi";
+    b.onclick = () => { if (busy) return; $("url").value = h.url; detect(); scrollTo({ top: 0, behavior: "smooth" }); $("form").requestSubmit() };
+    row.append(t, b); return row;
+  }));
+}
+$("paste").onclick = async () => {
+  try { $("url").value = await navigator.clipboard.readText(); detect() }
+  catch { $("url").focus(); say("Browser menolak akses clipboard, tempel manual ya.", true) }
+};
+$("url").oninput = detect;
+$("clear").onclick = () => { store.set("hist", []); history_() };
+$("theme").onclick = () => {
+  const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = t; store.set("theme", t);
+};
+document.documentElement.dataset.theme = store.get("theme", "dark");
+$("year").textContent = new Date().getFullYear();
+history_(); waLinks();
+</script>
+</body>
+</html>

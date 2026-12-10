@@ -1,0 +1,6 @@
+flask
+requests
+yt-dlp[default]
+imageio-ffmpeg
+deno
+gunicorn
